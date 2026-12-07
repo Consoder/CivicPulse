@@ -25,7 +25,8 @@
   "build": {
     "env": {
       "VITE_FIREBASE_API_KEY": "demo-key",
-      "VITE_FIREBASE_PROJECT_ID": "demo-civicpulse"
+      "VITE_FIREBASE_PROJECT_ID": "demo-civicpulse",
+      "VITE_DEMO_MODE": "true"
     }
   }
 }

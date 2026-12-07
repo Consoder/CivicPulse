@@ -5,7 +5,7 @@
 
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { signInWithGoogle } from '../services/firebase'
+import { demoMode, signInWithGoogle } from '../services/firebase'
 import { getMe } from '../services/api'
 import useStore from '../store/useStore'
 import IssueCard from '../components/Issue/IssueCard'
@@ -94,7 +94,7 @@ export default function Profile() {
           className="flex items-center gap-2 bg-civic-blue text-white px-6 py-3 rounded-btn font-semibold text-sm hover:bg-blue-700 transition-colors"
         >
           <img src="https://www.google.com/favicon.ico" alt="" className="w-4 h-4" />
-          Sign in with Google
+          {demoMode ? 'Enter demo' : 'Sign in with Google'}
         </button>
       </div>
     )

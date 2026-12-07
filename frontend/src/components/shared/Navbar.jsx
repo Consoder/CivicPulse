@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { signInWithGoogle, signOut } from '../../services/firebase'
+import { demoMode, signInWithGoogle, signOut } from '../../services/firebase'
 import useStore from '../../store/useStore'
 import { BADGE_META, cn } from '../../lib/utils'
 
@@ -81,7 +81,7 @@ export default function Navbar() {
             className="flex items-center gap-2 border border-civic-border rounded-btn px-3 py-1.5 text-sm font-medium hover:bg-civic-surface transition-colors"
           >
             <img src="https://www.google.com/favicon.ico" alt="" className="w-4 h-4" />
-            Sign in
+          {demoMode ? 'Enter demo' : 'Sign in'}
           </button>
         )}
       </div>

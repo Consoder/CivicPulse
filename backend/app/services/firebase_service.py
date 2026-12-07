@@ -126,7 +126,7 @@ async def create_issue(payload: IssueCreate, reporter_uid: str) -> IssueOut:
             "id": issue_id,
             "title": payload.title,
             "description": payload.description,
-            "category": cie.agent1_detection.category.value if (cie and cie.agent1_detection.category) else None,
+            "category": cie.agent1_detection.category.value if (cie and cie.agent1_detection.category) else (payload.category.value if payload.category else None),
             "status": "REPORTED",
             "location": {"lat": payload.location.lat, "lng": payload.location.lng, "address": payload.location.address},
             "imageUrls": payload.image_urls,
@@ -162,7 +162,7 @@ async def create_issue(payload: IssueCreate, reporter_uid: str) -> IssueOut:
     doc = {
         "title": payload.title,
         "description": payload.description,
-        "category": cie.agent1_detection.category.value if (cie and cie.agent1_detection.category) else None,
+        "category": cie.agent1_detection.category.value if (cie and cie.agent1_detection.category) else (payload.category.value if payload.category else None),
         "status": "REPORTED",
         "location": {"lat": payload.location.lat, "lng": payload.location.lng, "address": payload.location.address},
         "imageUrls": payload.image_urls,

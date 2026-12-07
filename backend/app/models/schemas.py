@@ -240,6 +240,7 @@ class MayorBriefingResponse(BaseModel):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 class IssueCreate(BaseModel):
+    category: Optional[IssueCategory] = None
     title: str = Field(..., min_length=5, max_length=200)
     description: str = Field(default="", max_length=2000)
     location: Location

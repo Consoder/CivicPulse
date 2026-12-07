@@ -6,7 +6,7 @@
 
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { subscribeToIssue } from '../services/firebase'
+import { getIssue } from '../services/api'
 import { castVote } from '../services/api'
 import useStore from '../store/useStore'
 import AITimeline from '../components/Issue/AITimeline'
@@ -20,20 +20,24 @@ export default function IssueDetail() {
   const fbUser    = useStore((s) => s.firebaseUser)
 
   const [issue,   setIssue]   = useState(null)
+  const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const unsub = subscribeToIssue(id, (data) => {
-      setIssue(data)
-      setLoading(false)
-    })
-    return unsub
+    let active = true
+    setLoading(true)
+    setError('')
+    getIssue(id).then(data => { if (active) setIssue(data) })
+      .catch(err => { if (active) { setIssue(null); setError(err.status === 404 ? 'Issue not found.' : 'Could not load this issue. Please retry.') } })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
   }, [id])
 
   const handleVote = async (type) => {
     if (!fbUser) { showToast('Sign in to vote', 'info'); return }
     try {
       await castVote(id, type)
+      setIssue(await getIssue(id))
       showToast(type === 'VERIFY' ? '+5 pts for verifying! ✅' : 'Upvoted!', 'success')
     } catch {
       showToast('Vote failed. Try again.', 'error')
@@ -52,7 +56,7 @@ export default function IssueDetail() {
     return (
       <div className="page-scroll flex flex-col items-center justify-center h-full text-civic-muted">
         <p className="text-4xl mb-3">🔍</p>
-        <p className="font-medium">Issue not found.</p>
+        <p className="font-medium">{error || 'Issue not found.'}</p>
         <button onClick={() => navigate('/feed')} className="mt-4 text-civic-blue text-sm hover:underline">
           ← Back to feed
         </button>

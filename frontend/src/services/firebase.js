@@ -44,11 +44,24 @@ export const storage = getStorage(app)
 
 const googleProvider = new GoogleAuthProvider()
 
-export const signInWithGoogle = () => signInWithPopup(auth, googleProvider)
+export const demoMode = import.meta.env.VITE_DEMO_MODE === 'true'
+const demoUser = { uid: 'user-demo-1', displayName: 'Demo visitor' }
+function demoSession(active) {
+  if (active) sessionStorage.setItem('civic-demo', '1')
+  else sessionStorage.removeItem('civic-demo')
+  window.dispatchEvent(new Event('civic-demo-session'))
+}
+export const signInWithGoogle = () => demoMode ? demoSession(true) : signInWithPopup(auth, googleProvider)
 
-export const signOut = () => _signOut(auth)
+export const signOut = () => demoMode ? demoSession(false) : _signOut(auth)
 
-export const onAuthChange = (callback) => onAuthStateChanged(auth, callback)
+export const onAuthChange = (callback) => {
+  if (!demoMode) return onAuthStateChanged(auth, callback)
+  const notify = () => callback(sessionStorage.getItem('civic-demo') ? demoUser : null)
+  window.addEventListener('civic-demo-session', notify)
+  notify()
+  return () => window.removeEventListener('civic-demo-session', notify)
+}
 
 // ─── Firestore realtime helpers ───────────────────────────────────────────────
 

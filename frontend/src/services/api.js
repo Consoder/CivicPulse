@@ -102,6 +102,14 @@ export async function createIssue(payload) {
   })
 }
 
+// Components use camelCase for issue fields; nested AI output follows its API schema.
+function toViewIssue(issue) {
+  return Object.fromEntries(Object.entries(issue).flatMap(([key, value]) => {
+    const camel = key.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase())
+    return camel === key ? [[key, value]] : [[key, value], [camel, value]]
+  }))
+}
+
 export async function listIssues({ status, category, department, page = 1, pageSize = 20 } = {}) {
   const params = new URLSearchParams()
   if (status)     params.set('status', status)
@@ -109,11 +117,12 @@ export async function listIssues({ status, category, department, page = 1, pageS
   if (department) params.set('department', department)
   params.set('page', page)
   params.set('page_size', pageSize)
-  return apiFetch(`/api/issues?${params}`)
+  const pageResult = await apiFetch(`/api/issues?${params}`)
+  return { ...pageResult, items: pageResult.items.map(toViewIssue) }
 }
 
 export async function getIssue(issueId) {
-  return apiFetch(`/api/issues/${issueId}`)
+  return toViewIssue(await apiFetch(`/api/issues/${encodeURIComponent(issueId)}`))
 }
 
 export async function updateIssueStatus(issueId, status) {

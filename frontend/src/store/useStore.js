@@ -1,7 +1,7 @@
 /**
  * Global Zustand store.
  * Split into slices: auth, issues, ui, environment.
- * Keep derived state in components via selectors — don't overload the store.
+ * Keep derived state in components via selectors â€” don't overload the store.
  */
 
 import { create } from 'zustand'
@@ -9,11 +9,11 @@ import { subscribeWithSelector } from 'zustand/middleware'
 
 const useStore = create(
   subscribeWithSelector((set, get) => ({
-    // ── Environment (Spatial Context) ─────────────────────────────────────────
-    activeCity: 'bengaluru', // default for demo
+    // â”€â”€ Environment (Spatial Context) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    activeCity: 'jaipur', // Seed reports are located in Jaipur.
     setActiveCity: (city) => set({ activeCity: city }),
 
-    // ── Auth ──────────────────────────────────────────────────────────────────
+    // â”€â”€ Auth â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     firebaseUser: null,    // Firebase Auth user object
     profile: null,         // Firestore user profile (points, badge etc.)
     authLoading: true,
@@ -22,7 +22,7 @@ const useStore = create(
     setProfile: (profile)   => set({ profile }),
     setAuthLoading: (v)     => set({ authLoading: v }),
 
-    // ── Issues ────────────────────────────────────────────────────────────────
+    // â”€â”€ Issues â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     issues: [],            // Realtime list from Firestore
     issuesLoading: true,
     selectedIssueId: null, // Map pin / drawer
@@ -31,7 +31,7 @@ const useStore = create(
     setIssuesLoading:  (v)       => set({ issuesLoading: v }),
     setSelectedIssueId: (id)     => set({ selectedIssueId: id }),
 
-    // ── Filters ───────────────────────────────────────────────────────────────
+    // â”€â”€ Filters â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     filterCategory: null,
     filterStatus:   null,
 
@@ -47,14 +47,14 @@ const useStore = create(
       })
     },
 
-    // ── Mayor briefing ────────────────────────────────────────────────────────
+    // â”€â”€ Mayor briefing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     mayorBriefing: null,
     mayorBriefingLoading: false,
 
     setMayorBriefing: (b) => set({ mayorBriefing: b }),
     setMayorBriefingLoading: (v) => set({ mayorBriefingLoading: v }),
 
-    // ── UI ────────────────────────────────────────────────────────────────────
+    // â”€â”€ UI â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     reportModalOpen: false,
     toast: null,           // { message, type: 'success' | 'error' | 'info' }
 

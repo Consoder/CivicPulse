@@ -74,7 +74,7 @@ export default function ReportModal() {
   }
 
   const handleSubmit = async () => {
-    if (!file || !cieResult) return
+    if (!file || (phase !== 'manual' && !cieResult)) return
     setSubmitting(true)
     try {
       await createIssue({
@@ -157,7 +157,7 @@ export default function ReportModal() {
                   </div>
                 </div>
 
-                {cieError ? (
+                {cieError && phase !== 'manual' ? (
                   <div className="mt-4 rounded-card border border-red-200 bg-red-50 p-4">
                     <p className="font-semibold text-red-800">Connection Failed</p>
                     <p className="text-sm text-red-700">{cieError}</p>
@@ -175,7 +175,7 @@ export default function ReportModal() {
                         <label className="block text-sm font-medium text-civic-muted mb-1">Issue Title</label>
                         <input 
                           type="text" 
-                          value={manualData.title}
+                          maxLength={200} value={manualData.title}
                           onChange={e => setManualData({...manualData, title: e.target.value})}
                           placeholder="e.g. Deep Pothole on Main St"
                           className="w-full bg-white/50 border border-civic-border rounded-lg px-3 py-2 text-civic-text focus:outline-none focus:border-cie-primary"
@@ -230,7 +230,7 @@ export default function ReportModal() {
                 key="submit"
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                 onClick={handleSubmit}
-                disabled={submitting || (phase === 'manual' && !manualData.title)}
+                disabled={submitting || (phase === 'manual' && manualData.title.trim().length < 5)}
                 className="w-full bg-civic-text text-white rounded-xl py-3.5 text-sm font-semibold tracking-wide hover:bg-black transition-colors shadow-lg relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <div className="absolute inset-0 bg-cie-gradient opacity-0 group-hover:opacity-20 transition-opacity" />
